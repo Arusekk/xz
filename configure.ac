@@ -988,6 +988,9 @@ AC_CHECK_FUNCS([futimens futimes futimesat utimes _futime utime], [break])
 # This is nice to have but not mandatory.
 AC_CHECK_FUNCS([posix_fadvise])
 
+# This is nice to have but not mandatory.
+AC_CHECK_FUNCS([fchown poll dirname])
+
 TUKLIB_PROGNAME
 TUKLIB_INTEGER
 TUKLIB_PHYSMEM

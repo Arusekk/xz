@@ -1,0 +1,12 @@
+#!/bin/rc
+
+# struct literals: labels / LZMA_NEXT_CODER_INIT
+# (struct a){ .f2 =, .f1= }
+
+# struct initializers: improper pop?
+# = { .u.s.f1 =, .u.s.f2 = }
+# (improper pop?)
+
+# 5c: big expression uses up regs
+
+configure.rc --disable-threads

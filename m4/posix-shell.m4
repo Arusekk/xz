@@ -35,7 +35,7 @@ AC_DEFUN([gl_POSIX_SHELL],
          return 1
        }
        subshell_umask_sanity () {
-         (umask 22; (umask 0); test $(umask) -eq 22)
+         (umask 0; (umask 22); test $(umask) -eq 0)
        }
        test "[$](echo foo)" = foo &&
        func_success &&

@@ -16,8 +16,12 @@
 #ifdef TUKLIB_DOSLIKE
 #	include <io.h>
 #else
-#	include <poll.h>
-#	include <libgen.h>
+#	ifdef HAVE_POLL
+#		include <poll.h>
+#	endif
+#	ifdef HAVE_DIRNAME
+#		include <libgen.h>
+#	endif
 static bool warn_fchown;
 #endif
 
@@ -59,6 +63,10 @@ static bool warn_fchown;
 
 #if defined(_WIN32) && !defined(__CYGWIN__)
 #	define fsync _commit
+#endif
+
+#ifndef HAVE_FCHOWN
+#	define fchown(fd, u, g) 0
 #endif
 
 #ifndef O_BINARY
@@ -205,6 +213,7 @@ io_no_sparse(void)
 static io_wait_ret
 io_wait(file_pair *pair, int timeout, bool is_reading)
 {
+#ifdef HAVE_POLL
 	struct pollfd pfd[2];
 
 	if (is_reading) {
@@ -242,6 +251,9 @@ io_wait(file_pair *pair, int timeout, bool is_reading)
 		if (pfd[0].revents != 0)
 			return IO_WAIT_MORE;
 	}
+#else
+	return IO_WAIT_MORE;
+#endif
 }
 #endif
 
@@ -486,6 +498,7 @@ io_sync_dest(file_pair *pair)
 	assert(pair->dest_fd != -1);
 	assert(pair->dest_fd != STDOUT_FILENO);
 
+#ifndef PLAN9
 	if (fsync(pair->dest_fd)) {
 		message_error(_("%s: Synchronizing the file failed: %s"),
 				tuklib_mask_nonprint(pair->dest_name),
@@ -501,6 +514,7 @@ io_sync_dest(file_pair *pair)
 				strerror(errno));
 		return true;
 	}
+#endif
 #endif
 
 	return false;
@@ -899,7 +913,14 @@ io_open_dest_real(file_pair *pair)
 			//   - Allocating memory with xstrdup() is safe only
 			//     when we have nothing to clean up.
 			char *buf = xstrdup(pair->dest_name);
-			const char *dir_name = dirname(buf);
+			const char *dir_name = buf;
+#	ifdef HAVE_DIRNAME
+			dir_name = dirname(buf);
+#	else
+			const char *slash = strrchr(buf, '/');
+			if (slash) *slash = 0;
+			else strcpy(buf, ".");
+#	endif
 
 			// O_NOCTTY and O_NONBLOCK are there in case
 			// O_DIRECTORY is 0 and dir_name doesn't refer
