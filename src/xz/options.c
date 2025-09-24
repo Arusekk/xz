@@ -176,6 +176,7 @@ options_delta(const char *str)
 		// It's hard to give a useful default for this.
 		.type = LZMA_DELTA_TYPE_BYTE,
 		.dist = LZMA_DELTA_DIST_MIN,
+		0,0,0,0,0,0
 	};
 
 	parse_options(str, opts, &set_delta, options);

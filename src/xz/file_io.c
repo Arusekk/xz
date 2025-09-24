@@ -771,6 +771,7 @@ io_open_src(const char *src_name)
 	// which is expected to be <= 0 by default. fstat() isn't
 	// called when reading from standard input but src_st.st_size
 	// is still read.
+	struct stat st = { .st_size = 0 };
 	pair = (file_pair){
 		.src_name = src_name,
 		.dest_name = NULL,
@@ -784,6 +785,8 @@ io_open_src(const char *src_name)
 		.flush_needed = false,
 		.dest_try_sparse = false,
 		.dest_pending_sparse = 0,
+		.src_st = st,
+		.dest_st = st,
 	};
 
 	// Block the signals, for which we have a custom signal handler, so
