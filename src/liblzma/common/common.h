@@ -277,8 +277,8 @@ struct lzma_next_coder_s {
 #define LZMA_NEXT_CODER_INIT \
 	(lzma_next_coder){ \
 		.coder = NULL, \
-		.init = (uintptr_t)(NULL), \
 		.id = LZMA_VLI_UNKNOWN, \
+		.init = (uintptr_t)(NULL), \
 		.code = NULL, \
 		.end = NULL, \
 		.get_progress = NULL, \
