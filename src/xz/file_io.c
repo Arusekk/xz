@@ -706,12 +706,14 @@ io_open_src_real(file_pair *pair)
 			goto error;
 		}
 
+#	ifdef S_ISVTX
 		if (pair->src_st.st_mode & S_ISVTX) {
 			message_warning(_("%s: File has sticky bit "
 					"set, skipping"),
 					tuklib_mask_nonprint(pair->src_name));
 			goto error;
 		}
+#	endif
 
 		if (pair->src_st.st_nlink > 1) {
 			message_warning(_("%s: Input file has more "
