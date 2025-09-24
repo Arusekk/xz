@@ -418,9 +418,9 @@ coder_set_compression_settings(void)
 
 			const lzma_filter *fc = chains[i];
 			for (size_t j = 0; fc[j].id != LZMA_VLI_UNKNOWN; j++) {
-				switch (fc[j].id) {
-				case LZMA_FILTER_LZMA2:
-				case LZMA_FILTER_DELTA:
+				switch ((unsigned)fc[j].id) {
+				case (unsigned)LZMA_FILTER_LZMA2:
+				case (unsigned)LZMA_FILTER_DELTA:
 					break;
 
 				default:
